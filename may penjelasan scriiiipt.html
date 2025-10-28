@@ -1,0 +1,191 @@
+
+---
+
+```html
+<!DOCTYPE html>
+<!-- Menandakan bahwa ini adalah dokumen HTML5 -->
+<html lang="id">
+<head>
+  <!-- Mengatur karakter encoding -->
+  <meta charset="UTF-8">
+  <!-- Responsif terhadap ukuran layar (mobile friendly) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Penduduk Kabupaten Bantul 2020</title>
+
+  <!-- Memuat library Chart.js untuk membuat diagram -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Desain dan tata letak halaman */
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('https://assets.telkomsel.com/public/2024-11/Pantai-Parangtritis-Surga-Tersembunyi-di-Yogyakarta.png'); /* Background Parangtritis */
+      background-size: cover; /* Menutupi seluruh halaman */
+      background-attachment: fixed; /* Tidak bergeser saat di-scroll */
+      color: #fff; /* Warna teks putih */
+      text-shadow: 1px 1px 3px #000; /* Efek bayangan pada teks */
+    }
+
+    /* Bagian header (judul dan logo) */
+    header {
+      background: rgba(0, 0, 0, 0.5); /* Transparansi hitam */
+      text-align: center;
+      padding: 20px;
+    }
+
+    header img {
+      width: 120px; /* Ukuran logo */
+      height: auto;
+    }
+
+    header h1 {
+      margin: 10px 0 0 0;
+      font-size: 28px;
+      letter-spacing: 1px; /* Jarak antar huruf */
+    }
+
+    /* Area konten utama */
+    .content {
+      background: rgba(0, 0, 0, 0.6);
+      margin: 40px auto;
+      padding: 20px;
+      width: 90%;
+      border-radius: 12px;
+    }
+
+    /* Desain tabel */
+    table {
+      width: 100%;
+      border-collapse: collapse; /* Menghilangkan jarak antar garis tabel */
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid rgba(255, 255, 255, 0.5); /* Garis tabel transparan */
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: rgba(255, 255, 255, 0.2); /* Warna latar kepala tabel */
+    }
+
+    /* Desain untuk area grafik */
+    canvas {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    /* Bagian footer bawah halaman */
+    footer {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      font-size: 14px;
+      color: #ddd;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER: menampilkan logo dan judul utama -->
+  <header>
+    <img src="https://dianisa.com/wp-content/uploads/2025/03/Logo-Kabupaten-Bantul-Dianisa.com_.png" alt="Lambang Kabupaten Bantul">
+    <h1>Data Penduduk Kabupaten Bantul Tahun 2020</h1>
+  </header>
+
+  <!-- AREA KONTEN UTAMA -->
+  <div class="content">
+    <h2 style="text-align:center;">Tabel Jumlah dan Kepadatan Penduduk per Kecamatan</h2>
+
+    <!-- TABEL DATA PENDUDUK -->
+    <table>
+      <tr>
+        <th>No</th>
+        <th>Kecamatan</th>
+        <th>Jumlah Penduduk</th>
+        <th>Kepadatan (jiwa/km²)</th>
+        <th>Rasio Jenis Kelamin</th>
+      </tr>
+
+      <!-- Setiap baris mewakili satu kecamatan -->
+      <tr><td>1</td><td>Sedayu</td><td>56.002</td><td>2.147</td><td>98</td></tr>
+      <tr><td>2</td><td>Bantul</td><td>64.893</td><td>2.340</td><td>99</td></tr>
+      <tr><td>3</td><td>Jetis</td><td>58.710</td><td>2.012</td><td>97</td></tr>
+      <tr><td>4</td><td>Imogiri</td><td>60.423</td><td>1.830</td><td>96</td></tr>
+      <tr><td>5</td><td>Pundong</td><td>41.901</td><td>1.751</td><td>98</td></tr>
+      <tr><td>6</td><td>Kretek</td><td>38.529</td><td>1.605</td><td>99</td></tr>
+      <tr><td>7</td><td>Pandak</td><td>55.824</td><td>2.215</td><td>97</td></tr>
+      <tr><td>8</td><td>Sanden</td><td>35.610</td><td>1.420</td><td>96</td></tr>
+      <tr><td>9</td><td>Srandakan</td><td>31.903</td><td>1.380</td><td>95</td></tr>
+      <tr><td>10</td><td>Pajangan</td><td>38.245</td><td>1.610</td><td>99</td></tr>
+      <tr><td>11</td><td>Kasihan</td><td>91.122</td><td>2.880</td><td>100</td></tr>
+      <tr><td>12</td><td>Sewon</td><td>88.519</td><td>2.940</td><td>99</td></tr>
+      <tr><td>13</td><td>Pleret</td><td>45.834</td><td>1.910</td><td>98</td></tr>
+    </table>
+
+    <!-- Area untuk menampilkan diagram Chart.js -->
+    <canvas id="chartPenduduk"></canvas>
+  </div>
+
+  <!-- FOOTER: menampilkan sumber data -->
+  <footer>
+    © 2024 | Sumber Data: 
+    <a href="https://bantulkab.bps.go.id" style="color:#f5d742;">BPS Kabupaten Bantul</a>
+  </footer>
+
+  <!-- SCRIPT CHART.JS -->
+  <script>
+    // Mengambil elemen kanvas untuk menggambar grafik
+    const ctx = document.getElementById('chartPenduduk').getContext('2d');
+
+    // Membuat grafik batang (bar chart)
+    new Chart(ctx, {
+      type: 'bar', // Jenis grafik
+      data: {
+        // Label sumbu X (nama kecamatan)
+        labels: ['Sedayu','Bantul','Jetis','Imogiri','Pundong','Kretek','Pandak','Sanden','Srandakan','Pajangan','Kasihan','Sewon','Pleret'],
+
+        // Dataset berisi nilai-nilai jumlah penduduk
+        datasets: [{
+          label: 'Jumlah Penduduk',
+          data: [56002,64893,58710,60423,41901,38529,55824,35610,31903,38245,91122,88519,45834],
+          backgroundColor: 'rgba(255, 215, 0, 0.6)', // Warna batang grafik
+          borderColor: 'rgba(255, 255, 255, 0.8)',   // Warna garis tepi
+          borderWidth: 1
+        }]
+      },
+
+      // Opsi pengaturan tampilan grafik
+      options: {
+        responsive: true, // Grafik menyesuaikan ukuran layar
+        scales: {
+          y: { 
+            beginAtZero: true, // Skala Y dimulai dari nol
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.2)' } // Warna garis grid
+          },
+          x: { 
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { color: '#fff' } // Warna label legenda
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+
+
